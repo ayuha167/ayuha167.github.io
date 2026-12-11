@@ -1,79 +1,191 @@
-/* Modernized overrides for hugo-octopress */
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  color: #1f2937;
-  background-color: #f3f4f6;
+/* ============================================================
+   Modernized cross-platform overrides (Windows / Mac / Mobile)
+   ============================================================ */
+
+:root {
+  --font-sans: "Noto Sans JP", "Segoe UI", "BIZ UDPGothic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-main: #1e293b;
+  --text-heading: #0f172a;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #e2e8f0;
 }
 
-/* Header */
+/* 1. Unified Typography across Windows & Mac */
+html, body,
+h1, h2, h3, h4, h5, h6,
+p, li, a, blockquote, td, th,
+nav, article, aside, header, footer,
+input, button, select {
+  font-family: var(--font-sans) !important;
+  text-shadow: none !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background: var(--bg-page) !important;
+  color: var(--text-main) !important;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover, a:focus {
+  color: var(--accent-hover);
+}
+
+/* 2. Header */
 body > header {
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-  padding: 2em 2.5em;
-  border-bottom: 1px solid #334155;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+  padding: 2em 2.5em !important;
+  border-bottom: 1px solid #334155 !important;
 }
 
 body > header h1 {
-  font-family: inherit;
-  font-weight: 700;
+  font-weight: 700 !important;
   letter-spacing: 0.02em;
+  line-height: 1.3;
 }
 
 body > header h1 a, body > header h1 a:visited {
-  color: #f8fafc;
+  color: #f8fafc !important;
 }
 
 body > header h2 {
-  font-family: inherit;
-  color: #cbd5e1;
-  font-size: 0.95em;
-  margin-top: 0.5em;
-  line-height: 1.5;
-  font-weight: 400;
+  color: #cbd5e1 !important;
+  font-size: 0.92em !important;
+  margin-top: 0.55em !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
 }
 
-/* Navigation */
+/* 3. Navigation Bar (Flexbox, no float wrapping bugs) */
 body > nav {
-  background: #ffffff;
-  border-top: none;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-  text-align: center;
+  background: var(--bg-surface) !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5em 1.2em;
+  padding: 0.65em 1.5em !important;
 }
 
 body > nav ul.main-navigation {
   float: none !important;
-  display: flex;
+  display: flex !important;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.2em 0.6em;
-  margin: 0 auto;
-  padding: 0.2em 0;
+  gap: 0.3em 0.9em;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
 }
 
 body > nav ul.main-navigation li {
   float: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+body > nav ul.main-navigation li + li {
+  border-left: none !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+body > nav ul.main-navigation li a {
+  font-size: 0.9em !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  padding: 0.3em 0.55em !important;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body > nav ul.main-navigation li a:hover {
+  background: #eff6ff !important;
+  color: var(--accent) !important;
+}
+
+body > nav ul.subscription {
+  float: none !important;
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
   display: inline-flex;
   align-items: center;
 }
 
-body > nav ul.main-navigation li a {
-  font-family: inherit;
-  font-size: 0.92em;
-  font-weight: 600;
-  color: #334155;
-  text-shadow: none;
-  padding: 0.2em 0.4em;
+body > nav form {
+  float: none !important;
+  position: static !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-body > nav ul.main-navigation li a:hover {
-  color: #2563eb;
+body > nav form .search {
+  width: 150px !important;
+  padding: 0.35em 0.8em !important;
+  font-size: 0.85em !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 999px !important;
+  background: var(--bg-page) !important;
+  color: var(--text-main) !important;
+  box-shadow: none !important;
 }
 
-/* Article Typography & Readability */
+body > nav form .search:focus {
+  border-color: var(--accent) !important;
+  background: var(--bg-surface) !important;
+  outline: none !important;
+}
+
+/* 4. Main & Content Layout */
+#main {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+#content {
+  background: var(--bg-surface) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+#content > div {
+  background: var(--bg-surface) !important;
+}
+
+/* 5. Article Typography & Readability */
+article header h1.entry-title,
+article header h1.entry-title a {
+  color: var(--text-heading) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+article header p.meta {
+  color: var(--text-muted) !important;
+  font-size: 0.85em !important;
+}
+
 article .entry-content {
-  font-size: 1.02em;
-  line-height: 1.85;
-  color: #1f2937;
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+  color: var(--text-main) !important;
 }
 
 article .entry-content p {
@@ -82,35 +194,40 @@ article .entry-content p {
 
 article .entry-content h2 {
   margin-top: 2.2em;
-  margin-bottom: 0.8em;
-  padding-bottom: 0.35em;
-  border-bottom: 2px solid #e2e8f0;
-  color: #0f172a;
-  font-weight: 700;
+  margin-bottom: 0.85em;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--border);
+  color: var(--text-heading) !important;
+  font-size: 1.35em !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
 }
 
 article .entry-content h3 {
   margin-top: 1.8em;
   margin-bottom: 0.6em;
-  padding-left: 0.6em;
-  border-left: 4px solid #3b82f6;
-  color: #1e293b;
-  font-weight: 700;
+  padding-left: 0.7em;
+  border-left: 4px solid var(--accent);
+  color: var(--text-heading) !important;
+  font-size: 1.12em !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
 }
 
 article .entry-content blockquote {
-  background: #f8fafc;
-  border-left: 4px solid #94a3b8;
-  padding: 0.8em 1.2em;
-  margin: 1.4em 0;
-  color: #475569;
-  font-style: normal;
+  background: var(--bg-page) !important;
+  border-left: 4px solid #94a3b8 !important;
+  padding: 0.9em 1.2em !important;
+  margin: 1.5em 0 !important;
+  color: #475569 !important;
+  font-style: normal !important;
+  border-radius: 0 6px 6px 0;
 }
 
 /* Table of Contents Box */
 .toc-box {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1em 1.3em;
   margin: 1.2em 0 1.8em 0;
@@ -119,10 +236,10 @@ article .entry-content blockquote {
 .toc-title {
   font-weight: 700;
   font-size: 0.95em;
-  color: #0f172a;
+  color: var(--text-heading);
   margin-bottom: 0.5em;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border);
 }
 
 .toc-box #TableOfContents ul {
@@ -131,34 +248,35 @@ article .entry-content blockquote {
 }
 
 .toc-box #TableOfContents li {
-  margin: 0.25em 0;
+  margin: 0.3em 0;
   font-size: 0.92em;
+  line-height: 1.6;
 }
 
 /* Related Posts */
 .related-posts {
   margin-top: 2.5em;
   padding-top: 1.5em;
-  border-top: 2px solid #e2e8f0;
+  border-top: 2px solid var(--border);
 }
 
 .related-posts-title {
-  font-size: 1.15em;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 0.9em;
+  font-size: 1.15em !important;
+  font-weight: 700 !important;
+  color: var(--text-heading) !important;
+  margin-bottom: 0.9em !important;
 }
 
 .related-posts-list {
   list-style: none;
-  margin: 0;
-  padding: 0;
+  margin: 0 !important;
+  padding: 0 !important;
   display: grid;
   gap: 0.6em;
 }
 
 .related-post-item {
-  margin: 0;
+  margin: 0 !important;
 }
 
 .related-post-link {
@@ -166,40 +284,59 @@ article .entry-content blockquote {
   justify-content: space-between;
   align-items: baseline;
   gap: 1em;
-  padding: 0.7em 1em;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  padding: 0.75em 1em;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  text-decoration: none;
-  color: #1e293b;
+  text-decoration: none !important;
+  color: var(--text-main) !important;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .related-post-link:hover {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #1d4ed8;
+  color: var(--accent-hover) !important;
 }
 
 .related-post-name {
-  font-weight: 600;
-  font-size: 0.95em;
+  font-weight: 500;
+  font-size: 0.94em;
 }
 
 .related-post-date {
   font-size: 0.8em;
-  color: #64748b;
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
-/* Sidebar Enhancements */
+/* 6. Sidebar */
+aside.sidebar {
+  background: var(--bg-page) !important;
+  border-top: none !important;
+}
+
+aside.sidebar section {
+  margin-bottom: 1.6em;
+}
+
 aside.sidebar section h1 {
-  font-family: inherit;
-  font-size: 0.95em;
-  font-weight: 700;
-  color: #0f172a;
-  text-transform: none;
+  font-size: 0.92em !important;
+  font-weight: 700 !important;
+  color: var(--text-heading) !important;
+  text-transform: none !important;
   letter-spacing: 0.02em;
+  border-bottom: 1px solid var(--border) !important;
+  padding-bottom: 0.4em !important;
+  margin-bottom: 0.7em !important;
+}
+
+aside.sidebar li {
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  padding: 0.45em 0 !important;
+  font-size: 0.88em;
+  line-height: 1.5;
 }
 
 aside.sidebar .sidebar-nav {
@@ -208,15 +345,19 @@ aside.sidebar .sidebar-nav {
   padding: 0;
 }
 
+aside.sidebar .sidebar-nav li {
+  border-bottom: none !important;
+}
+
 aside.sidebar .sidebar-nav-item a {
   display: inline-block;
-  margin-right: 0.8em;
+  margin-right: 0.9em;
   color: #475569;
   transition: color 0.15s ease;
 }
 
 aside.sidebar .sidebar-nav-item a:hover {
-  color: #2563eb;
+  color: var(--accent);
 }
 
 .category-chip-list {
@@ -237,52 +378,34 @@ aside.sidebar .sidebar-nav-item a:hover {
 
 .category-chip {
   display: inline-block;
-  padding: 3px 9px;
-  background: #ffffff;
+  padding: 4px 10px;
+  background: var(--bg-surface);
   border: 1px solid #cbd5e1;
   border-radius: 999px;
   font-size: 0.82em;
-  color: #334155;
-  text-decoration: none;
+  color: #334155 !important;
+  text-decoration: none !important;
   transition: all 0.15s ease;
 }
 
 .category-chip:hover {
   background: #eff6ff;
-  border-color: #3b82f6;
-  color: #1d4ed8;
+  border-color: var(--accent);
+  color: var(--accent-hover) !important;
 }
 
 .cat-count {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.9em;
 }
 
-/* Start Here Hub Page Cards */
-.hub-grid {
-  display: grid;
-  gap: 1em;
-  margin: 1.2em 0 2em 0;
+/* 7. Footer */
+body > footer {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+  border-top: 1px solid #1e293b !important;
 }
 
-.hub-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 1em 1.2em;
-}
-
-.hub-card h3 {
-  margin-top: 0 !important;
-  border-left: none !important;
-  padding-left: 0 !important;
-  font-size: 1.05em;
-}
-
-.hub-card ul {
-  margin: 0.4em 0 0 1.2em;
-}
-
-.hub-card li {
-  margin: 0.35em 0;
+body > footer a {
+  color: #cbd5e1 !important;
 }
